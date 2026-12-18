@@ -44,6 +44,7 @@
     </section>
   </main>
   <section class="project-detail" aria-hidden="true">
+    <div class="mobile-switch" role="tablist" aria-label="Project view"><button class="active" type="button" data-view="info">Info</button><button type="button" data-view="gallery">Gallery</button></div>
     <aside class="detail-copy">
       <button class="back-button" type="button">← Back</button>
       <h2></h2><p class="detail-summary"></p>
@@ -104,9 +105,15 @@
           ['Skin & texture', 'skin'], ['Outfit & styling', 'outfit'], ['Environment', 'environment'], ['Lighting / shot', 'lighting']
         ].map((item, i) => `<figure><img src="ASSETS/Ai commercial frames/${stem}-${i + 1}.jpg" alt="${item[0]} frame from ${title}"><figcaption>${item[0]}</figcaption></figure>`).join('');
         detail.querySelector('.live-preview').href = video.currentSrc || video.src;
+        if (window.matchMedia('(max-width: 760px)').matches) detail.classList.add('mobile-gallery');
         detail.classList.add('open'); detail.setAttribute('aria-hidden', 'false'); detailVideo.play();
       });
     });
+    document.querySelectorAll('.mobile-switch button').forEach(button => button.addEventListener('click', () => {
+      const gallery = button.dataset.view === 'gallery';
+      detail.classList.toggle('mobile-gallery', gallery);
+      document.querySelectorAll('.mobile-switch button').forEach(tab => tab.classList.toggle('active', tab === button));
+    }));
     function closeDetail(){ detail.classList.remove('open'); detail.setAttribute('aria-hidden','true'); detailVideo.pause(); }
     detail.querySelector('.back-button').addEventListener('click', closeDetail);
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDetail(); });
