@@ -98,7 +98,8 @@
         detailVideo.src = video.currentSrc || video.src;
         detailVideo.muted = false;
         detailVideo.volume = 1;
-        const stem = (video.currentSrc || video.src).split('/').pop().replace(/\.mp4$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const sourceName = decodeURIComponent((video.currentSrc || video.src).split('/').pop());
+        const stem = sourceName.replace(/\.mp4$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         detail.querySelector('.detail-frames').innerHTML = [
           ['Skin & texture', 'skin'], ['Outfit & styling', 'outfit'], ['Environment', 'environment'], ['Lighting / shot', 'lighting']
         ].map((item, i) => `<figure><img src="ASSETS/Ai commercial frames/${stem}-${i + 1}.jpg" alt="${item[0]} frame from ${title}"><figcaption>${item[0]}</figcaption></figure>`).join('');
