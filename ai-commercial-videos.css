@@ -50,3 +50,19 @@ body::-webkit-scrollbar,
 .detail-copy .director-sections section{padding:22px 0 24px;border-top:1px solid #dedede}
 .detail-copy .director-sections h3{margin:0 0 9px;color:#222;font-size:15px;font-weight:500;letter-spacing:-.15px}
 .detail-copy .director-sections p{margin:0;color:#737373;font-size:14px;line-height:1.48;letter-spacing:-.05px}
+/* Mobile project view: one readable vertical flow. */
+@media (max-width:760px){
+  .project-detail{position:fixed;inset:0;display:block;height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;background:#fff}
+  .detail-copy{width:100%;height:auto;min-height:0;overflow:visible;padding:18px 20px 30px}
+  .detail-copy h2{font-size:28px;line-height:1.05}
+  .detail-copy .detail-summary{font-size:18px}
+  .detail-copy .live-preview{margin:24px 0 36px}
+  .detail-copy .director-sections{max-width:none}
+  .detail-copy .director-sections section{padding:19px 0 21px}
+  .detail-media{width:100%;height:auto;min-height:0;overflow:visible;padding:0 10px 24px;background:#f3f3f3}
+  .detail-main-video{margin-bottom:8px}
+  .detail-main-video video{position:static;width:100%;max-height:none}
+  .detail-frames{columns:2;column-gap:8px}
+  .detail-frames figure{margin-bottom:8px}
+  .detail-frames figcaption{padding:5px 1px 2px;font-size:10px}
+}
