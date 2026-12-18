@@ -86,6 +86,8 @@
         detail.querySelector('.detail-production').textContent = data[2];
         detail.querySelector('.detail-meta').innerHTML = `<div><dt>Year</dt><dd>2026</dd></div><div><dt>Scope</dt><dd>AI Commercial Film</dd></div><div><dt>Format</dt><dd>Directed visual study</dd></div><div><dt>Duration</dt><dd>Short form</dd></div>`;
         detailVideo.src = video.currentSrc || video.src;
+        detailVideo.muted = false;
+        detailVideo.volume = 1;
         detail.querySelector('.live-preview').href = video.currentSrc || video.src;
         detail.classList.add('open'); detail.setAttribute('aria-hidden', 'false'); detailVideo.play();
       });
