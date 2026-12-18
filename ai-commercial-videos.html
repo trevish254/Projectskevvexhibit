@@ -8,6 +8,7 @@
 </head>
 <body>
   <main class="portfolio">
+    <div class="mobile-site-switch" role="tablist" aria-label="Mobile page view"><button class="active" type="button" data-site-view="info">Info</button><button type="button" data-site-view="gallery">Gallery</button></div>
     <aside class="profile">
       <div class="profile-top">
         <img src="projectskevv-logo.png" alt="Projectskevv logo">
@@ -113,6 +114,12 @@
       const gallery = button.dataset.view === 'gallery';
       detail.classList.toggle('mobile-gallery', gallery);
       document.querySelectorAll('.mobile-switch button').forEach(tab => tab.classList.toggle('active', tab === button));
+    }));
+    const portfolio = document.querySelector('.portfolio');
+    document.querySelectorAll('.mobile-site-switch button').forEach(button => button.addEventListener('click', () => {
+      const gallery = button.dataset.siteView === 'gallery';
+      portfolio.classList.toggle('mobile-gallery', gallery);
+      document.querySelectorAll('.mobile-site-switch button').forEach(tab => tab.classList.toggle('active', tab === button));
     }));
     function closeDetail(){ detail.classList.remove('open'); detail.setAttribute('aria-hidden','true'); detailVideo.pause(); }
     detail.querySelector('.back-button').addEventListener('click', closeDetail);
