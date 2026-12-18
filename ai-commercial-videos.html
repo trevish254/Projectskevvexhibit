@@ -50,10 +50,16 @@
       <a class="live-preview" target="_blank">Live preview</a>
       <div class="detail-rule"></div><dl class="detail-meta"></dl>
       <div class="detail-rule"></div><p class="detail-intro"></p>
-      <h3>Creative direction</h3><p class="detail-notes"></p>
-      <h3>Production notes</h3><p class="detail-production"></p>
+      <div class="director-sections">
+        <section><h3>Direction</h3><p class="director-direction"></p></section>
+        <section><h3>Outfit &amp; styling</h3><p class="director-outfit"></p></section>
+        <section><h3>Environment</h3><p class="director-environment"></p></section>
+        <section><h3>Lighting &amp; LUT</h3><p class="director-lighting"></p></section>
+        <section><h3>Shots &amp; gestures</h3><p class="director-shots"></p></section>
+        <section><h3>Editing &amp; continuity</h3><p class="director-editing"></p></section>
+      </div>
     </aside>
-    <div class="detail-media"><video autoplay muted loop playsinline></video></div>
+    <div class="detail-media"><div class="detail-main-video"><video autoplay loop playsinline></video><span>Main film / sound on</span></div><div class="detail-frames"></div></div>
   </section>
   <script>
     const detail = document.querySelector('.project-detail');
@@ -82,12 +88,20 @@
         detail.querySelector('h2').textContent = title;
         detail.querySelector('.detail-summary').textContent = data[0];
         detail.querySelector('.detail-intro').textContent = data[0];
-        detail.querySelector('.detail-notes').textContent = data[1];
-        detail.querySelector('.detail-production').textContent = data[2];
+        detail.querySelector('.director-direction').textContent = data[0];
+        detail.querySelector('.director-outfit').textContent = `For ${title}, keep the wardrobe silhouette, accessories, hair shape, and facial identity locked between generations. This gives the subject a consistent character while the visual world evolves around them.`;
+        detail.querySelector('.director-environment').textContent = `The location should read as one continuous space: preserve horizon, scale, atmospheric depth, and the direction of practical elements. The background supports the subject without competing with the ${title.toLowerCase()} idea.`;
+        detail.querySelector('.director-lighting').textContent = data[1];
+        detail.querySelector('.director-shots').textContent = `Use a clear sequence of establishing frame, medium performance, detail insert, and held hero shot. Keep gestures motivated and repeatable so hands, face, and body language remain coherent from shot to shot.`;
+        detail.querySelector('.director-editing').textContent = data[2];
         detail.querySelector('.detail-meta').innerHTML = `<div><dt>Year</dt><dd>2026</dd></div><div><dt>Scope</dt><dd>AI Commercial Film</dd></div><div><dt>Format</dt><dd>Directed visual study</dd></div><div><dt>Duration</dt><dd>Short form</dd></div>`;
         detailVideo.src = video.currentSrc || video.src;
         detailVideo.muted = false;
         detailVideo.volume = 1;
+        const stem = (video.currentSrc || video.src).split('/').pop().replace(/\.mp4$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        detail.querySelector('.detail-frames').innerHTML = [
+          ['Skin & texture', 'skin'], ['Outfit & styling', 'outfit'], ['Environment', 'environment'], ['Lighting / shot', 'lighting']
+        ].map((item, i) => `<figure><img src="ASSETS/Ai commercial frames/${stem}-${i + 1}.jpg" alt="${item[0]} frame from ${title}"><figcaption>${item[0]}</figcaption></figure>`).join('');
         detail.querySelector('.live-preview').href = video.currentSrc || video.src;
         detail.classList.add('open'); detail.setAttribute('aria-hidden', 'false'); detailVideo.play();
       });
