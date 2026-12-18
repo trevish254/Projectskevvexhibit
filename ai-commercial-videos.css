@@ -10,6 +10,7 @@
 /* Brick-style gallery: preserve each video's full frame and remove row gaps. */
 .video-grid{display:block;columns:2;column-gap:9px}
 .video-grid figure{break-inside:avoid;margin:0 0 9px}
+.video-grid figure{cursor:pointer}
 .video-grid video,.video-grid .feature video{width:100%;height:auto;max-height:none;object-fit:contain}
 @media(max-width:760px){.video-grid{columns:1}.video-grid video,.video-grid .feature video{height:auto;max-height:none}}
 /* Keep scrolling functional while hiding scrollbar tracks and thumbs. */
