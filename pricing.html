@@ -7,7 +7,17 @@
   <link rel="stylesheet" href="pricing.css">
 </head>
 <body>
-  <main class="pricing-page">
+  <main class="pricing-shell">
+    <aside class="profile">
+      <div class="profile-top"><img src="projectskevv-logo.png" alt="Projectskevv logo"><div><h1>Projectskevv</h1><p>Creative Studio</p></div></div>
+      <p class="statement">We create <em>AI-powered commercial films</em> — visual stories with bold ideas, cinematic craft, and a human point of view.</p>
+      <p class="availability"><span></span> Available for work.</p>
+      <a class="contact" href="https://wa.me/254114518127?text=Hi%20Projectskevv%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noreferrer">Get in touch</a>
+      <nav class="sidebar-menu" aria-label="Main navigation"><span>MENU</span><a href="index.html">Overview</a><a href="ai-commercial-videos.html">AI Commercial Videos</a><a class="active" href="pricing.html">Pricing</a><a href="about.html#contact">Contact</a></nav>
+      <div class="rule"></div><div class="wordmark"><span>PROJECTSKEVV</span><span>AI FILMS</span><span>2026</span></div>
+      <section class="about"><h2>About the work.</h2><p>From concept to final cut, we use AI as a creative medium for memorable product films, campaign visuals, and impossible worlds.</p></section>
+    </aside>
+    <main class="pricing-page">
     <header class="pricing-intro">
       <h1>Pricing that<br>grows with your AI</h1>
       <p>Pick a plan for steady usage, or use the calculator<br>to pay only for what you run.</p>
@@ -30,6 +40,7 @@
       <div class="usage-result"><ul><li>Pay only for what you use</li><li>Real-time usage dashboard</li><li>Spend limits and instant alerts</li><li>No lock-in, cancel anytime</li></ul><div class="usage-price">$<output id="usage-price">49</output><small>/mo</small></div><p>Estimated monthly cost</p><a href="https://wa.me/254114518127?text=Hi%20Projectskevv%2C%20I%27d%20like%20a%20custom%20AI%20pricing%20quote." target="_blank" rel="noreferrer">Get a custom quote</a></div>
     </section>
     <a class="back-link" href="ai-commercial-videos.html">← Back to AI commercial videos</a>
+    </main>
   </main>
   <script>
     document.querySelectorAll('.plan').forEach(plan => plan.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => { const yearly = button.dataset.period === 'yearly'; plan.classList.toggle('is-yearly', yearly); plan.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('selected', b === button)); plan.querySelector('.billing-label').textContent = yearly ? 'yearly' : 'monthly'; })));
