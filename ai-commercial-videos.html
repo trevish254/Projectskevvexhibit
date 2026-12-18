@@ -43,5 +43,56 @@
       <footer><span>Have a product or idea to bring to life?</span><a href="mailto:projectskevv@gmail.com">Start a project ↗</a></footer>
     </section>
   </main>
+  <section class="project-detail" aria-hidden="true">
+    <aside class="detail-copy">
+      <button class="back-button" type="button">← Back</button>
+      <h2></h2><p class="detail-summary"></p>
+      <a class="live-preview" target="_blank">Live preview</a>
+      <div class="detail-rule"></div><dl class="detail-meta"></dl>
+      <div class="detail-rule"></div><p class="detail-intro"></p>
+      <h3>Creative direction</h3><p class="detail-notes"></p>
+      <h3>Production notes</h3><p class="detail-production"></p>
+    </aside>
+    <div class="detail-media"><video autoplay muted loop playsinline></video></div>
+  </section>
+  <script>
+    const detail = document.querySelector('.project-detail');
+    const detailVideo = detail.querySelector('video');
+    const notes = {
+      'Impossible worlds': ['A cinematic AI commercial built around a controlled visual world and a strong central silhouette.', 'The frame is strongest when the subject stays visually simple against the environment. Keep wardrobe shapes clean, preserve facial identity between shots, and use a restrained grade with soft highlights and deep, deliberate blacks.', 'Use short editorial beats, motivated camera movement, and match cuts between texture, gesture, and product detail.'],
+      'New rituals': ['A fashion-led campaign film focused on movement, fabric, and the feeling of a new daily ritual.', 'The styling should remain consistent in silhouette and palette across generations. Skin tones benefit from warm, natural midtones while the background stays quiet so the costume carries the narrative.', 'Cut on body movement and fabric transitions; hold hero frames long enough for the material and light to register.'],
+      'Material studies': ['A product story that treats surface, reflection, and object design as the main characters.', 'Keep the product geometry locked from shot to shot. Use a controlled studio location, directional soft light, and a neutral LUT so texture remains believable rather than over-processed.', 'Build the edit from macro details into a wider reveal, using sound-led pacing and clean match cuts.'],
+      'Beyond the frame': ['A visual-development piece designed to make an impossible environment feel tangible.', 'The visual system works best with one consistent atmosphere: the same haze density, color temperature, lens language, and scale cues. Character continuity should be protected through repeatable wardrobe and silhouette references.', 'Use dissolves, parallax, and measured camera motion instead of excessive transitions; the world should feel discovered, not rapidly presented.']
+      'Atmosphere studies': ['A mood-first commercial study where environment, haze, and negative space establish the emotional promise before the subject arrives.', 'Keep one dominant weather condition, horizon logic, and light direction. Subtle warm skin against cooler surroundings preserves the human element without breaking the mood.', 'Use slow push-ins, restrained sound design, and a grade that carries the transition from quiet to reveal.'],
+      'Future forms': ['A fashion-forward film built around sculptural wardrobe and a bold graphic silhouette.', 'The outfit is the continuity anchor: preserve color blocking, accessories, body proportions, and facial identity. Use broad frontal light and a warm-neutral LUT for believable fabric and skin.', 'Edit through pose changes and clean graphic cuts while keeping camera height consistent across the campaign.'],
+      'Motion language': ['An experimental film using movement as the central visual idea.', 'Retain recognizable face, hair, costume silhouette, lens feel, and motion blur while the environment changes around the subject.', 'Build rhythm from acceleration and release: kinetic inserts followed by held hero frames for comprehension.'],
+      'Light in motion': ['A campaign study treating changing illumination as the narrative device.', 'Preserve key-light direction and softness between shots. Keep skin highlights controlled with a filmic roll-off instead of crushed blacks or clipped whites.', 'Use flares, shadows, and reflections as motivated edit points.'],
+      'Parallel objects': ['A product-led composition built from repeated forms, symmetry, and visual rhythm.', 'Keep object scale, surface response, and edge definition stable. A neutral studio and soft side light reveal material without distracting reflections.', 'Move from arrangement to texture detail to a final resolving composition with shape-matched cuts.'],
+      'Soft machines': ['A tactile product film balancing engineered form with a softer human visual tone.', 'Keep object geometry stable and let lighting define weight. Cool highlights with warm neutral shadows create premium contrast while preserving natural skin.', 'Use slow macro movement, clean dissolves, and a sparse sound bed.'],
+      'Another reality': ['A surreal commercial vignette using an alternate reality to make the subject feel newly discovered.', 'Maintain atmospheric perspective, wardrobe palette, facial identity, and shadow direction so surreal elements feel authored.', 'Begin grounded, escalate through one transformation, then return to a clean hero frame for brand clarity.'],
+      'Surface / sound': ['A sensory product film where surface, gesture, and implied sound create the appeal.', 'Macro framing should preserve texture and avoid plastic-looking skin or material drift. Use soft top light and controlled specular highlights.', 'Edit to tactile audio cues—contact, movement, friction, and release—for a close physical rhythm.'],
+      'Chromatic detail': ['A color-led commercial study built around contrast, styling, and a memorable final image.', 'Treat palette as the continuity system: repeat the key hue in wardrobe, set, and reflected light while separating skin tones naturally.', 'Use color matches as transitions and reserve strongest saturation for the final brand moment.'],
+    };
+    document.querySelectorAll('.video-grid figure').forEach((figure, index) => {
+      figure.tabIndex = 0;
+      figure.addEventListener('click', () => {
+        const title = figure.querySelector('b').textContent;
+        const video = figure.querySelector('video');
+        const data = notes[title] || ['A considered AI commercial study exploring character, place, light, and movement.', 'The strongest direction is to preserve subject consistency, keep skin and material response natural, and establish a repeatable lighting and color system across the sequence.', 'The edit should favor clean visual continuity, motivated movement, and a confident rhythm that lets each generated frame breathe.'];
+        detail.querySelector('h2').textContent = title;
+        detail.querySelector('.detail-summary').textContent = data[0];
+        detail.querySelector('.detail-intro').textContent = data[0];
+        detail.querySelector('.detail-notes').textContent = data[1];
+        detail.querySelector('.detail-production').textContent = data[2];
+        detail.querySelector('.detail-meta').innerHTML = `<div><dt>Year</dt><dd>2026</dd></div><div><dt>Scope</dt><dd>AI Commercial Film</dd></div><div><dt>Format</dt><dd>Directed visual study</dd></div><div><dt>Duration</dt><dd>Short form</dd></div>`;
+        detailVideo.src = video.currentSrc || video.src;
+        detail.querySelector('.live-preview').href = video.currentSrc || video.src;
+        detail.classList.add('open'); detail.setAttribute('aria-hidden', 'false'); detailVideo.play();
+      });
+    });
+    function closeDetail(){ detail.classList.remove('open'); detail.setAttribute('aria-hidden','true'); detailVideo.pause(); }
+    detail.querySelector('.back-button').addEventListener('click', closeDetail);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDetail(); });
+  </script>
 </body>
 </html>
