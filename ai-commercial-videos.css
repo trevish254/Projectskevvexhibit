@@ -38,3 +38,15 @@ body::-webkit-scrollbar,
 .detail-copy::-webkit-scrollbar,.detail-media::-webkit-scrollbar{display:none;width:0;height:0}
 .detail-media{overscroll-behavior:contain}
 @media(max-width:760px){.project-detail{height:auto;min-height:100dvh;overflow:visible}.detail-copy,.detail-media{height:auto;overflow:visible}.detail-copy{min-height:100dvh}}
+/* Editorial typography for the director's notes. */
+.detail-copy{background:#fff;color:#171717;padding:24px 30px 56px;font-family:Arial,Helvetica,sans-serif}
+.detail-copy .back-button{color:#5f5f5f;font-size:13px;font-weight:500}
+.detail-copy h2{margin:22px 0 10px;color:#111;font-size:30px;font-weight:500;letter-spacing:-1.2px;line-height:1.05}
+.detail-copy .detail-summary{max-width:360px;margin:0;color:#777;font-size:19px;line-height:1.35;letter-spacing:-.25px}
+.detail-copy .live-preview{margin:30px 0 58px;font-size:13px}
+.detail-copy .detail-meta{color:#171717;font-size:14px;line-height:1.45}
+.detail-copy .detail-meta dt{color:#858585}
+.detail-copy .director-sections{max-width:370px}
+.detail-copy .director-sections section{padding:22px 0 24px;border-top:1px solid #dedede}
+.detail-copy .director-sections h3{margin:0 0 9px;color:#222;font-size:15px;font-weight:500;letter-spacing:-.15px}
+.detail-copy .director-sections p{margin:0;color:#737373;font-size:14px;line-height:1.48;letter-spacing:-.05px}
