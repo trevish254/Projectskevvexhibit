@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Projectskevv</title>
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+  <main class="contact-shell">
+    <aside class="profile">
+      <div class="profile-top"><img src="projectskevv-logo.png" alt="Projectskevv logo"><div><h1>Projectskevv</h1><p>Creative Studio</p></div></div>
+      <p class="statement">We create <em>AI-powered commercial films</em> — visual stories with bold ideas, cinematic craft, and a human point of view.</p>
+      <p class="availability"><span></span> Available for work.</p>
+      <a class="contact-button" href="https://wa.me/254114518127?text=Hi%20Projectskevv%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noreferrer">Get in touch</a>
+      <nav class="sidebar-menu" aria-label="Main navigation"><a href="ai-commercial-videos.html">AI Commercial Videos</a><a href="pricing.html">Pricing</a><a class="active" href="contact.html">Contact</a></nav>
+      <div class="rule"></div><div class="wordmark"><span>PROJECTSKEVV</span><span>AI FILMS</span><span>2026</span></div>
+      <section class="about"><h2>Start a conversation.</h2><p>Tell us what you are building, what it should feel like, and where you want it to go.</p></section>
+    </aside>
+    <section class="contact-content">
+      <div class="contact-intro"><span>PROJECTSKEVV / CONTACT</span><h2>Tell us about<br>the work ahead.</h2><p>Share a little about your project, goals, and timeline. We’ll get back to you with the clearest next step.</p></div>
+      <form class="contact-form" action="/api/contact" method="post">
+        <label for="contact-name">Name</label><input id="contact-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+        <label for="contact-email">Email</label><input id="contact-email" name="email" type="email" placeholder="your@email.com" autocomplete="email" required>
+        <label for="contact-subject">Subject</label><select id="contact-subject" name="subject" required><option value="" selected disabled>Select a reason for your message</option><option>AI commercial video</option><option>Pricing and bundles</option><option>Creative direction</option><option>Partnership</option><option>Other</option></select>
+        <label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Tell us about your project, goals, or timeline." required></textarea>
+        <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Submit inquiry ↗</button><p class="form-status" aria-live="polite"></p>
+      </form>
+      <footer><a href="mailto:projectskevv@gmail.com">projectskevv@gmail.com</a><a href="tel:+254114518127">+254 114 518127</a><span>Mon–Fri, 11:00–19:00</span></footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
