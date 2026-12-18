@@ -37,7 +37,7 @@
     <div class="or">Or</div>
     <section class="usage-card" aria-label="Custom video package calculator">
       <div class="calculator"><span class="usage-badge">Flexible package</span><h2>Custom video package</h2><p>Choose exactly how many videos you need</p><div class="billing"><button class="selected">Festive rate</button><button>Standard</button></div><label for="tokens">NUMBER OF VIDEOS <output id="token-output">1</output></label><input id="tokens" type="range" min="1" max="50" value="1"><div class="model-label">WHAT’S INCLUDED</div><div class="billing models"><button class="selected">Editing</button><button>Captions</button><button>Revisions</button></div></div>
-      <div class="usage-result"><ul><li>Pay only for the videos you request</li><li>Editing and pacing on every video</li><li>Captions and social-ready exports</li><li>Choose your revision level</li></ul><div class="usage-price">KSh <output id="usage-price">250</output></div><p>Estimated package total at KSh 250/video</p><a href="https://wa.me/254114518127?text=Hi%20Projectskevv%2C%20I%27d%20like%20a%20custom%20video%20package%20quote." target="_blank" rel="noreferrer">Get a custom quote</a></div>
+      <div class="usage-result"><ul><li>Pay only for the videos you request</li><li>Editing and pacing on every video</li><li>Captions and social-ready exports</li><li>Choose your revision level</li></ul><div class="usage-price">KSh <output id="usage-price">250</output></div><p>Estimated package total at KSh 250/video</p><a id="custom-quote" href="https://wa.me/254114518127?text=Hi%20Projectskevv%2C%20I%27d%20like%20a%20custom%20video%20package%20quote%20for%201%20video." target="_blank" rel="noreferrer">Get a custom quote</a></div>
     </section>
     <a class="back-link" href="ai-commercial-videos.html">← Back to AI commercial videos</a>
     </main>
@@ -45,7 +45,10 @@
   <script>
     document.querySelectorAll('.plan').forEach(plan => plan.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => { const yearly = button.dataset.period === 'yearly'; plan.classList.toggle('is-yearly', yearly); plan.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('selected', b === button)); plan.querySelector('.billing-label').textContent = yearly ? 'yearly' : 'monthly'; })));
     const slider = document.querySelector('#tokens'), output = document.querySelector('#token-output'), cost = document.querySelector('#usage-price');
-    slider.addEventListener('input', () => { output.value = slider.value; cost.value = String(Number(slider.value) * 250); });
+    const quote = document.querySelector('#custom-quote');
+    function updateQuote() { const count = Number(slider.value); output.value = count; cost.value = String(count * 250); quote.href = `https://wa.me/254114518127?text=${encodeURIComponent(`Hi Projectskevv, I'd like a custom video package quote for ${count} ${count === 1 ? 'video' : 'videos'} at the festive rate.`)}`; }
+    slider.addEventListener('input', updateQuote);
+    updateQuote();
   </script>
 </body>
 </html>
