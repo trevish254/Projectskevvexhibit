@@ -69,3 +69,4 @@ body::-webkit-scrollbar,
 /* Mobile liquid-glass Info / Gallery switch. */
 .mobile-switch{display:none}
 @media(max-width:760px){.mobile-switch{position:fixed;top:16px;left:50%;z-index:40;display:flex;gap:2px;padding:3px;border:1px solid #ffffffaa;border-radius:22px;background:#ffffff45;box-shadow:0 8px 24px #0002,inset 0 1px 1px #fff9;backdrop-filter:blur(18px) saturate(150%);transform:translateX(-50%)}.mobile-switch button{border:0;border-radius:18px;padding:7px 15px;background:transparent;color:#333;font:12px Arial,sans-serif;cursor:pointer}.mobile-switch button.active{background:#fff;color:#111;box-shadow:0 2px 8px #0002}.project-detail:not(.mobile-gallery) .detail-media{display:none}.project-detail.mobile-gallery .detail-copy{display:none}.project-detail.mobile-gallery .detail-media{display:block;padding-top:58px}}
+@media(max-width:760px){.portfolio>.profile{min-height:0;height:auto}.portfolio>.gallery{display:block}}
