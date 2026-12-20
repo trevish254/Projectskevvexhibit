@@ -26,11 +26,11 @@
     <section class="plans" aria-label="Pricing plans">
       <article class="plan starter">
         <div class="plan-top"><h2>Starter</h2><p>For a focused festive content batch</p><div class="billing"><button class="selected">One-time</button><button>Festive offer</button></div><div class="price"><span>KSh 2,500</span><small>/bundle</small></div><p class="billed">10 videos · one-time payment</p><a class="plan-cta" href="https://wa.me/254114518127?text=Hi%20Projectskevv%2C%20I%27d%20like%20to%20book%20the%20Starter%2010-video%20bundle." target="_blank" rel="noreferrer">Book starter bundle</a></div>
-        <ul><li>10 AI commercial videos</li><li>1 revision round per video</li><li>Clean editing and pacing</li><li>Burned-in captions included</li><li>Vertical, square, or landscape export</li><li>7–10 day delivery window</li></ul><div class="plan-foot"><span>Festive rate · KSh 250/video</span><span><i></i>LIMITED OFFER</span></div>
+        <ul><li>10 AI commercial videos</li><li>1 revision round per video</li><li>Clean editing and pacing</li><li>Burned-in captions included</li><li>Vertical, square, or landscape export</li><li>6–7 hour delivery window</li></ul><div class="plan-foot"><span>Festive rate · KSh 250/video</span><span><i></i>LIMITED OFFER</span></div>
       </article>
       <article class="plan pro">
         <div class="plan-top"><span class="popular">Most popular</span><h2>Built for teams</h2><p>For campaigns that need more content</p><div class="billing"><button class="selected">One-time</button><button>Festive offer</button></div><div class="price"><span>KSh 3,750</span><small>/bundle</small></div><p class="billed">15 videos · one-time payment</p><a class="plan-cta" href="https://wa.me/254114518127?text=Hi%20Projectskevv%2C%20I%27d%20like%20to%20book%20the%20Pro%2015-video%20bundle." target="_blank" rel="noreferrer">Book pro bundle</a></div>
-        <ul><li>15 AI commercial videos</li><li>2 revision rounds per video</li><li>Editing, colour, and sound polish</li><li>Captions and on-screen text</li><li>Multiple aspect-ratio exports</li><li>Priority queue and campaign batching</li><li>Consistent visual direction across the set</li><li>10–14 day delivery window</li></ul><div class="plan-foot"><span>Festive rate · KSh 250/video</span><span>● &nbsp; PRIORITY</span></div>
+        <ul><li>15 AI commercial videos</li><li>2 revision rounds per video</li><li>Editing, colour, and sound polish</li><li>Captions and on-screen text</li><li>Multiple aspect-ratio exports</li><li>Priority queue and campaign batching</li><li>Consistent visual direction across the set</li><li>6–7 hour delivery window</li></ul><div class="plan-foot"><span>Festive rate · KSh 250/video</span><span>● &nbsp; PRIORITY</span></div>
       </article>
       <article class="plan premium">
         <div class="plan-top"><span class="popular">Enterprise</span><h2>Premium</h2><p>For high-volume campaigns and paid ads</p><div class="billing"><button class="selected">Monthly</button><button>Seasonal offer</button></div><div class="price"><span>KSh 34,000</span><small>/month</small></div><p class="billed">30 videos · 45s each</p><a class="plan-cta" href="https://wa.me/254114518127?text=Hi%20Projectskevv%2C%20I%27d%20like%20to%20discuss%20the%20Premium%20enterprise%20plan." target="_blank" rel="noreferrer">Book premium plan</a></div>
@@ -49,9 +49,12 @@
   <script>
     document.querySelectorAll('.plan').forEach(plan => plan.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => { const yearly = button.dataset.period === 'yearly'; plan.classList.toggle('is-yearly', yearly); plan.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('selected', b === button)); plan.querySelector('.billing-label').textContent = yearly ? 'yearly' : 'monthly'; })));
     const slider = document.querySelector('#tokens'), output = document.querySelector('#token-output'), cost = document.querySelector('#usage-price');
+    slider.insertAdjacentHTML('afterend', '<label for="video-length">LENGTH PER VIDEO <output id="length-output">10s</output></label><input id="video-length" type="range" min="1" max="45" value="10">');
+    const lengthSlider = document.querySelector('#video-length'), lengthOutput = document.querySelector('#length-output');
     const quote = document.querySelector('#custom-quote');
-    function updateQuote() { const count = Number(slider.value); output.value = count; cost.value = String(count * 250); quote.href = `https://wa.me/254114518127?text=${encodeURIComponent(`Hi Projectskevv, I'd like a custom video package quote for ${count} ${count === 1 ? 'video' : 'videos'} at the festive rate.`)}`; }
+    function updateQuote() { const count = Number(slider.value), seconds = Number(lengthSlider.value); output.value = count; lengthOutput.value = `${seconds}s`; cost.value = String(count * 250); quote.href = `https://wa.me/254114518127?text=${encodeURIComponent(`Hi Projectskevv, I'd like a custom video package quote for ${count} ${count === 1 ? 'video' : 'videos'}, ${seconds} seconds each, at the festive rate.`)}`; }
     slider.addEventListener('input', updateQuote);
+    lengthSlider.addEventListener('input', updateQuote);
     updateQuote();
   </script>
 </body>
